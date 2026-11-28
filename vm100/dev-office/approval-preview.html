@@ -1,0 +1,27 @@
+﻿<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Development Office · Approval Preview</title>
+<style>
+body{font:16px system-ui;background:#101722;color:#edf3fa;margin:0;padding:24px}main{max-width:800px;margin:auto}button{font:inherit;padding:10px 18px;border-radius:8px;border:1px solid #5c7088;background:#22334a;color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}dialog{background:#182333;color:inherit;border:1px solid #6b819b;border-radius:14px;width:min(560px,85vw);max-height:80vh;overflow:auto}dialog::backdrop{background:#000a}dt{color:#afc7e0;margin-top:12px}dd{margin:4px 0;overflow-wrap:anywhere}footer{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}.note{background:#2d2b1d;padding:14px;border-radius:8px}label{display:block;margin:16px 0}output{display:block;margin:20px 0;color:#b9d3f2}
+</style>
+<main><h1>Development Office</h1><p class="note">ต้นแบบหน้าต่างอนุมัติ · ใช้ข้อมูลตัวอย่าง ไม่มี backend และไม่ส่งคำสั่งจริง</p>
+<p>งานทั่วไป: อ่านโค้ด แก้ใน worktree ทดสอบ sandbox และเตรียม PR ภายใต้ขอบเขตที่ได้รับมอบหมาย</p>
+<button id="open">ดูคำขออนุมัติตัวอย่าง</button><output id="status" aria-live="polite">ยังไม่มีการตัดสินใจ</output>
+<dialog id="request" aria-labelledby="title"><h2 id="title">อนุมัติงานเฉพาะรายการ</h2>
+<p class="note">ตัวอย่างเท่านั้น: การกดยืนยันที่นี่ไม่ใช่สิทธิ์ deploy หรือคำสั่งให้ agent ทำงาน</p>
+<dl><dt>งาน / ผู้ขอ</dt><dd>U12.office · Integration Developer (ตัวอย่าง)</dd>
+<dt>ขอบเขต</dt><dd>โครงการ No7 · tenant ตัวอย่าง · staging Office บน VM100</dd>
+<dt>การเปลี่ยนแปลง</dt><dd>ติดตั้งรุ่น Office ที่ review แล้วใน staging แยก</dd>
+<dt>หลักฐานก่อนอนุมัติ</dt><dd>ต้องมี commit SHA, patch hash, diff, test receipt และผู้ review จริง</dd>
+<dt>ผลกระทบ / ย้อนกลับ</dt><dd>ต้องระบุ service และ config ที่เปลี่ยน พร้อมรุ่นเดิมและคำสั่ง rollback</dd>
+<dt>อายุสิทธิ์</dt><dd>ครั้งเดียว ไม่เกิน 15 นาที; เปลี่ยน scope หรือ commit ต้องขอใหม่</dd></dl>
+<label><input id="confirm" type="checkbox"> รับทราบว่าเป็นตัวอย่างและยังไม่เชื่อมระบบอนุมัติจริง</label>
+<footer><button id="reject">ปฏิเสธตัวอย่าง</button><button id="approve" disabled>ยืนยันตัวอย่าง</button><button id="later">ไว้ภายหลัง</button></footer></dialog></main>
+<script>
+const dialog=document.getElementById('request'), confirmBox=document.getElementById('confirm'), approve=document.getElementById('approve'), status=document.getElementById('status');
+document.getElementById('open').onclick=()=>{confirmBox.checked=false;approve.disabled=true;dialog.showModal()};
+confirmBox.onchange=()=>{approve.disabled=!confirmBox.checked};
+approve.onclick=()=>{if(!confirmBox.checked)return;status.textContent='ยืนยันตัวอย่างแล้ว · ไม่มีการบันทึกสิทธิ์หรือส่งคำสั่ง';dialog.close()};
+document.getElementById('reject').onclick=()=>{status.textContent='ปฏิเสธตัวอย่างแล้ว · ไม่มีการส่งคำสั่ง';dialog.close()};
+document.getElementById('later').onclick=()=>dialog.close();
+</script></html>
