@@ -270,6 +270,11 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 - Current worktree focused contract/ingress/persistence/replay/CLI regression: **47 passed**, one existing Starlette/httpx deprecation warning. Execution/account/bridge/reconnect regression: **162 passed**, one existing warning. These are local automated tests using test doubles/Paper paths; they do not evidence Pine compilation, external Paper runtime recovery, broker Demo behavior, or deployment/database restore.
 - GitHub workflow lookup returned no PR-triggered run for code commit `a3889d2` or documentation commits `bbd7848`/`75b3552`; hosted CI for the current branch head remains **NOT VERIFIED**. U18 remains **BLOCKED** pending external acceptance receipts.
 
+### U17 role and dashboard source recheck — 2026-12-01
+
+- `Dashboard.vue` includes the collapsed Lens panel in the read-only right column without a role-specific UI hide; the latest endpoint is protected by `current_user`. Existing endpoint regressions create authenticated admin/viewer/trader users and prove reads leave order/signal row counts unchanged. This confirms source/API intent for read-only visibility, not the rendered role-specific browser experience.
+- No DOM/browser automation dependency is declared in the dashboard package; current UI test coverage is Vue SSR smoke plus Node refresh/viewport tests. Authenticated desktop/mobile screenshots, keyboard interaction and visual role acceptance remain **NOT TESTED**.
+
 ## Anti-duplication ledger
 - Do NOT let TradingView/Lens/LLM/webhook create executable signals, alter MT5 canonical prices/specs, approve risk, toggle Auto, or call execution. Use U14?U18 as the only TradingView queue; do not add a parallel plan/backlog.
 - Do NOT create a second RiskEngine or PositionManager. Existing: `services/risk_engine/engine.py`, `manager.py`.
