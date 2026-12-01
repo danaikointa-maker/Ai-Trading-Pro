@@ -248,6 +248,11 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 - GitHub workflow lookup for code head `a3889d2` returned no PR-triggered run; hosted CI for this head is **NOT YET VERIFIED**.
 - No API, permissions, order, signal, broker, account, Auto/Live, deployment, or host behavior changed. Authenticated visual/role acceptance remains **NOT TESTED** and U17 remains **PARTIAL**.
 
+### U18 local release regression recheck — 2026-12-01
+
+- Current worktree focused contract/ingress/persistence/replay/CLI regression: **47 passed**, one existing Starlette/httpx deprecation warning. Execution/account/bridge/reconnect regression: **162 passed**, one existing warning. These are local automated tests using test doubles/Paper paths; they do not evidence Pine compilation, external Paper runtime recovery, broker Demo behavior, or deployment/database restore.
+- GitHub workflow lookup returned no PR-triggered run for code commit `a3889d2` or documentation commits `bbd7848`/`75b3552`; hosted CI for the current branch head remains **NOT VERIFIED**. U18 remains **BLOCKED** pending external acceptance receipts.
+
 ## Anti-duplication ledger
 - Do NOT let TradingView/Lens/LLM/webhook create executable signals, alter MT5 canonical prices/specs, approve risk, toggle Auto, or call execution. Use U14?U18 as the only TradingView queue; do not add a parallel plan/backlog.
 - Do NOT create a second RiskEngine or PositionManager. Existing: `services/risk_engine/engine.py`, `manager.py`.
