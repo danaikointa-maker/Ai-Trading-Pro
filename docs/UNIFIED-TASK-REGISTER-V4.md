@@ -190,6 +190,11 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 - Status-only probes of `/api/system/health` returned HTTP 200 on local ports 8000, 18081 and 18082, and connection refused on 8080; response bodies were discarded. `https://agent.youridea168.com/` returned Cloudflare HTTP 502 with TLS verification successful (`ssl_verify_result=0`).
 - This confirms the Trading Pro APIs are alive locally but does not satisfy the dedicated Office API or Access gates. No route, tunnel, firewall, service, secret, account or broker state was changed; do not repoint the hostname to any Trading Pro port.
 
+### U15 public-origin recheck — 2026-12-01
+
+- Public DNS for `agent.youridea168.com` resolves to Cloudflare addresses `172.67.183.70` and `104.21.40.90`; TCP/443 succeeds. A body-discarded HTTPS GET to `/health` returns **HTTP 502** from Cloudflare.
+- This reconfirms the public-origin blocker only; it does not identify or change VM100 origin configuration. No response body, tunnel setting, service, firewall, secret, account or broker state was read or changed.
+
 ### U15 local multi-worker limiter check — 2026-11-25
 
 - Added `test_sqlite_store_is_shared_across_worker_processes`: four independent Python worker processes spent against one temporary SQLite bucket; exactly 40 of 100 attempts were allowed, proving the configured SQLite store enforces one host-wide budget across processes.
