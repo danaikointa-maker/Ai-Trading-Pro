@@ -195,6 +195,12 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 - Public DNS for `agent.youridea168.com` resolves to Cloudflare addresses `172.67.183.70` and `104.21.40.90`; TCP/443 succeeds. A body-discarded HTTPS GET to `/health` returns **HTTP 502** from Cloudflare.
 - This reconfirms the public-origin blocker only; it does not identify or change VM100 origin configuration. No response body, tunnel setting, service, firewall, secret, account or broker state was read or changed.
 
+### U14 upstream Pine static source review — 2026-12-01
+
+- Reviewed the upstream [`ai-agent-lens.pine`](https://github.com/roan-maverick/tradingview-indicator-for-ai-agents/blob/f1aa6ce185f943f1e825f638c10b1201ef0e1e0a/ai-agent-lens.pine) at pinned revision `f1aa6ce185f943f1e825f638c10b1201ef0e1e0a` (MIT project; no Pine source copied into No7).
+- Source inspection found setup booleans and trade-state mutation guarded by `barstate.isconfirmed`; prior-day levels and HTF close/EMA use `[1]` with `barmerge.lookahead_on`; HTF bias is considered valid only when the configured timeframe is greater than the chart timeframe. Swing pivots use symmetric `swingLen` confirmation (default 5 bars per side), so structure is intentionally delayed until the right-side bars confirm. JSON alert emission uses `alert.freq_once_per_bar_close`.
+- These are static source observations, not proof of TradingView compiler acceptance, historical Bar Replay behavior, alert delivery chronology, or absence of all repaint behavior. Pine compile/Bar Replay and received-alert receipts remain **NOT TESTED**; U14 local contract remains complete while release certification is outstanding.
+
 ### U15 local multi-worker limiter check — 2026-11-25
 
 - Added `test_sqlite_store_is_shared_across_worker_processes`: four independent Python worker processes spent against one temporary SQLite bucket; exactly 40 of 100 attempts were allowed, proving the configured SQLite store enforces one host-wide budget across processes.
