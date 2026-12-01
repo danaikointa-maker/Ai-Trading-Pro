@@ -244,6 +244,7 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 
 - Added an accessible label to the collapsed, read-only Lens disclosure, a visible disclosure chevron, and polite live-region semantics for status/empty states plus an alert for errors. Added a Vue SSR smoke test that asserts the default collapsed state and these accessible status semantics. This is source/render evidence only; it does not certify authenticated role visibility, keyboard interaction in a browser, desktop/mobile layout, or visual behavior.
 - `npm.cmd run test:tradingview-lens-ui`: **1 passed**; `npm.cmd run test:tradingview-lens`: **3 passed**; `npm.cmd run test:chart-viewport`: **7 passed**; `npm.cmd run build`: **PASS**, Vite 8.3.8 / 667 modules; `git diff --check`: **PASS**.
+- Re-ran the focused contract/ingress/persistence/replay/CLI regression from the current worktree using the existing project venv: **47 passed**, with one pre-existing Starlette/httpx deprecation warning.
 - GitHub workflow lookup for code head `a3889d2` returned no PR-triggered run; hosted CI for this head is **NOT YET VERIFIED**.
 - No API, permissions, order, signal, broker, account, Auto/Live, deployment, or host behavior changed. Authenticated visual/role acceptance remains **NOT TESTED** and U17 remains **PARTIAL**.
 
