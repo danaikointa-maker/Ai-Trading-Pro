@@ -193,7 +193,7 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 ### U15 public-origin recheck — 2026-12-01
 
 - Public DNS for `agent.youridea168.com` resolves to Cloudflare addresses `172.67.183.70` and `104.21.40.90`; TCP/443 succeeds. A body-discarded HTTPS GET to `/health` returns **HTTP 502** from Cloudflare.
-- This reconfirms the public-origin blocker only; it does not identify or change VM100 origin configuration. No response body, tunnel setting, service, firewall, secret, account or broker state was read or changed.
+- Read-only BatchMode SSH to VM100 succeeded as `danai`; hostname is `ai-server`, `cloudflared` reports `active`, and TCP listener check confirms **no listener on configured origin port 8080**. This matches the 502 origin failure. No response body, tunnel setting, service, firewall, secret, account or broker state was changed; no `.env` or tunnel logs were read.
 
 ### U14 upstream Pine static source review — 2026-12-01
 
