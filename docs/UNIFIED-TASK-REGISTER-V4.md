@@ -201,6 +201,12 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 - Source inspection found setup booleans and trade-state mutation guarded by `barstate.isconfirmed`; prior-day levels and HTF close/EMA use `[1]` with `barmerge.lookahead_on`; HTF bias is considered valid only when the configured timeframe is greater than the chart timeframe. Swing pivots use symmetric `swingLen` confirmation (default 5 bars per side), so structure is intentionally delayed until the right-side bars confirm. JSON alert emission uses `alert.freq_once_per_bar_close`.
 - These are static source observations, not proof of TradingView compiler acceptance, historical Bar Replay behavior, alert delivery chronology, or absence of all repaint behavior. Pine compile/Bar Replay and received-alert receipts remain **NOT TESTED**; U14 local contract remains complete while release certification is outstanding.
 
+### U15 ingress source/security regression recheck — 2026-12-01
+
+- Reviewed the current ingress implementation and rate limiter: the adapter stays disabled unless explicitly enabled; the webhook credential must be at least 32 characters and is checked with `hmac.compare_digest`; the streaming body cap is 65,536 bytes; POSTs under the TradingView route use the dedicated 120-per-minute rule; stale/future bars fail closed; and the audit payload contains only evidence hash, mapped symbol, timeframe and insert/duplicate status. App responses do not echo the credential or invalid raw packet/config values.
+- `tests/test_tradingview_ingest.py tests/test_ratelimit.py`: **38 passed**, one existing Starlette/httpx deprecation warning. This is local app-level evidence. Credential delivery is in a JSON body, so deployed proxy/body logging must be reviewed and redacted; secret-manager rotation, HTTPS/Access, shared-backend host configuration and production request limits remain **NOT TESTED**.
+- No implementation/config/runtime change was made; the public `/health` route remains HTTP 502 as recorded in the U15 public-origin recheck above.
+
 ### U15 local multi-worker limiter check — 2026-11-25
 
 - Added `test_sqlite_store_is_shared_across_worker_processes`: four independent Python worker processes spent against one temporary SQLite bucket; exactly 40 of 100 attempts were allowed, proving the configured SQLite store enforces one host-wide budget across processes.
