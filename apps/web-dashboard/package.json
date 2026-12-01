@@ -10,6 +10,7 @@
     "smoke:trades-review": "node scripts/trade-review-smoke.mjs",
     "test:chart-viewport": "node --test tests/chartViewport.test.mjs",
     "test:tradingview-lens": "node --test tests/tradingViewLensRefresh.test.mjs",
+    "test:tradingview-lens-ui": "node --test tests/tradingViewLensRender.test.mjs",
     "test:calculator-analysis": "node --test tests/calculatorAnalysis.test.mjs",
     "test:calculator-export": "node --test tests/calculatorExport.test.mjs"
   },

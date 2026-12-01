@@ -240,6 +240,12 @@ Status definitions: EXISTS_CODE = seen in repository but not live certified; NEE
 
 - Created a disposable worktree at PR head `03872fd`, reverted the 8 subsequent commits in reverse order, and verified the clean tracked tree hash exactly matched baseline `c48eefa` tree `c1f8b2fcb87a2a4c8d2bee2d22a363ccacfade52`. Removed only the verified temporary worktree under `C:\workspace`. This extends source-only rollback evidence; deployment and database restore remain NOT TESTED.
 
+### U17 Lens accessibility source smoke — 2026-12-01
+
+- Added an accessible label to the collapsed, read-only Lens disclosure, a visible disclosure chevron, and polite live-region semantics for status/empty states plus an alert for errors. Added a Vue SSR smoke test that asserts the default collapsed state and these accessible status semantics. This is source/render evidence only; it does not certify authenticated role visibility, keyboard interaction in a browser, desktop/mobile layout, or visual behavior.
+- `npm.cmd run test:tradingview-lens-ui`: **1 passed**; `npm.cmd run test:tradingview-lens`: **3 passed**; `npm.cmd run test:chart-viewport`: **7 passed**; `npm.cmd run build`: **PASS**, Vite 8.3.8 / 667 modules; `git diff --check`: **PASS**.
+- No API, permissions, order, signal, broker, account, Auto/Live, deployment, or host behavior changed. Authenticated visual/role acceptance remains **NOT TESTED** and U17 remains **PARTIAL**.
+
 ## Anti-duplication ledger
 - Do NOT let TradingView/Lens/LLM/webhook create executable signals, alter MT5 canonical prices/specs, approve risk, toggle Auto, or call execution. Use U14?U18 as the only TradingView queue; do not add a parallel plan/backlog.
 - Do NOT create a second RiskEngine or PositionManager. Existing: `services/risk_engine/engine.py`, `manager.py`.

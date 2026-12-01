@@ -1,18 +1,21 @@
 <template>
-  <details class="panel overflow-hidden">
+  <details class="group panel overflow-hidden" aria-label="TradingView Lens ข้อมูลประกอบแบบอ่านอย่างเดียว">
     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5">
       <span>
         <span class="panel-title">TradingView Lens · Shadow</span>
         <span class="ml-2 chip">อ่านอย่างเดียว</span>
       </span>
-      <span class="chip" :class="error ? 'chip-warn' : 'chip-gold'">{{ status }}</span>
+      <span class="flex items-center gap-2">
+        <span class="chip" :class="error ? 'chip-warn' : 'chip-gold'" role="status" aria-live="polite">{{ status }}</span>
+        <span class="transition-transform group-open:rotate-180" aria-hidden="true">⌄</span>
+      </span>
     </summary>
     <div class="border-t border-ink-700/70 px-3 py-2.5">
       <p class="mb-2 text-[10.5px] leading-relaxed text-muted">
         คะแนนจาก TradingView แยกจาก No7 และไม่มีสิทธิ์สั่งซื้อขาย · แสดงเฉพาะแท่งปิดที่รับเข้าแล้ว
       </p>
-      <p v-if="error" class="text-[11px] text-amber-200">{{ error }}</p>
-      <p v-else-if="!evidence.length" class="text-[11px] text-muted">ยังไม่มี packet ที่ผ่านการตรวจรับ</p>
+      <p v-if="error" class="text-[11px] text-amber-200" role="alert" aria-live="polite">{{ error }}</p>
+      <p v-else-if="!evidence.length" class="text-[11px] text-muted" role="status">ยังไม่มี packet ที่ผ่านการตรวจรับ</p>
       <div v-for="item in evidence.slice(0, 3)" :key="item.payload_sha256"
            class="mb-1.5 rounded-lg border border-ink-700 bg-ink-900/60 px-2.5 py-2 last:mb-0">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px]">
